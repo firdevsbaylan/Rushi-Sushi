@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h1>Welcome to the World of Sushi</h1>
+    <form id="loginForm" class="login-form">
+      <label for="name">Name / Surname</label>
+      <input type="text" id="name" placeholder="John Doe" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="••••••••" required />
+
+      <a href="#" class="forgot">Forgot Password?</a>
+
+      <button type="submit">Log In</button>
+
+      <p style="margin-top: 16px; font-size: 0.9rem;">
+        Don't have an account?
+        <a href="signup2.html" style="color:#d94e3b;">Sign Up</a>
+      </p>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const pass = document.getElementById("password").value;
+
+      if (!name || !pass) {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      // Şimdilik sadece giriş yapıldı varsayıyoruz
+      window.location.href = "shop.html";
+    });
+  </script>
+</body>
+</html>
